@@ -7,14 +7,17 @@ cloudinary.config({
 });
 
 async function uploadToCloudinary(file, path) {
+  console.log("uploading...");
   return new Promise((resolve, reject) => {
+    const folder = path ? `blog-app/${path}` : `blog-app`;
     const stream = cloudinary.uploader.upload_stream(
-      { folder: `blog-app/${path}` },
+      { folder },
       (error, result) => {
         if (error) {
           console.error("cloudinary upload error: ", error);
           return reject(error);
         }
+        console.log("upload successful");
         resolve(result);
       }
     );
