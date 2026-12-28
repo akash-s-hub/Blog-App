@@ -48,7 +48,7 @@ export default function LikeButton({ postId, initialCount = 0 }) {
     <button
       onClick={handleClick}
       disabled={busy}
-      className="flex items-center gap-2 text-sm disabled:opacity-50"
+      className="btn-ghost !rounded-full"
     >
       <Heart
         size={20}

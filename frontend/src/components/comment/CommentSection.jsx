@@ -48,8 +48,8 @@ export default function CommentSection({ postId, postAuthorId }) {
     user && (user._id === comment.author._id || user._id === postAuthorId || user.role === "admin");
 
   return (
-    <section className="mt-8">
-      <h2 className="text-lg font-semibold mb-4">Comments</h2>
+    <section className="mt-10">
+      <h2 className="mb-4 text-lg font-semibold">Comments ({comments.length})</h2>
 
       {isAuthenticated ? (
         <form onSubmit={handleSubmit} className="mb-6 flex gap-2">
@@ -58,41 +58,34 @@ export default function CommentSection({ postId, postAuthorId }) {
             onChange={(e) => setContent(e.target.value)}
             maxLength={500}
             placeholder="Add a comment..."
-            className="flex-1 border rounded px-3 py-2 text-sm"
+            className="input"
           />
-          <button
-            type="submit"
-            disabled={submitting || !content.trim()}
-            className="bg-blue-600 text-white px-4 py-2 rounded text-sm disabled:opacity-50"
-          >
+          <button type="submit" disabled={submitting || !content.trim()} className="btn-primary">
             Post
           </button>
         </form>
       ) : (
-        <p className="text-sm text-gray-500 mb-6">Log in to leave a comment.</p>
+        <p className="mb-6 text-sm text-slate-500">Log in to leave a comment.</p>
       )}
 
       {loading ? (
-        <p className="text-sm text-gray-500">Loading comments...</p>
+        <p className="text-sm text-slate-500">Loading comments...</p>
       ) : comments.length === 0 ? (
-        <p className="text-sm text-gray-500">No comments yet.</p>
+        <p className="text-sm text-slate-500">No comments yet.</p>
       ) : (
-        <ul className="space-y-4">
+        <ul className="space-y-3">
           {comments.map((c) => (
-            <li key={c._id} className="border-b pb-3">
-              <div className="flex justify-between items-start">
-                <div>
-                  <p className="text-sm font-medium">{c.author.username}</p>
-                  <p className="text-sm text-gray-700">{c.content}</p>
-                  <p className="text-xs text-gray-400">{formatDate(c.createdAt)}</p>
+            <li key={c._id} className="card p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium">
+                    {c.author.username}
+                    <span className="ml-2 text-xs font-normal text-slate-500">{formatDate(c.createdAt)}</span>
+                  </p>
+                  <p className="mt-1 text-sm break-words text-slate-700 dark:text-slate-300">{c.content}</p>
                 </div>
                 {canDelete(c) && (
-                  <button
-                    onClick={() => handleDelete(c._id)}
-                    className="text-xs text-red-500"
-                  >
-                    Delete
-                  </button>
+                  <button onClick={() => handleDelete(c._id)} className="text-xs text-red-500">Delete</button>
                 )}
               </div>
             </li>

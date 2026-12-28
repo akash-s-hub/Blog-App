@@ -21,7 +21,7 @@ const authLimiter = rateLimit({
   max: 10,                   // 10 attempts per IP per window
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: "Too many attempts, please try again later." }
+  message: { message: "Too many attempts, please try again later." }
 });
 
 authRouter.post("/register", authLimiter, upload.single("avatar"), registerUser);

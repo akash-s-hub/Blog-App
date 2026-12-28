@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import ImageInput from "../components/common/ImageInput";
 import useAuth from "../hooks/useAuth";
+import AuthCard from "../components/common/AuthCard";
 
 const PASSWORD_RULES = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
 // mirrors backend strength check — adjust to match your actual User model validator exactly
@@ -38,8 +39,7 @@ export default function Register() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-10">
-      <h1 className="text-2xl font-bold mb-6">Create an account</h1>
+    <AuthCard title="Create your account" subtitle="Join Stacknote and share what you learn.">
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <ImageInput label="Avatar (optional)" onChange={setAvatar} />
@@ -48,7 +48,7 @@ export default function Register() {
           <label className="block text-sm font-medium mb-1">Username</label>
           <input
             {...register("username", { required: "Username is required", minLength: { value: 3, message: "Min 3 characters" } })}
-            className="w-full border rounded px-3 py-2 text-sm"
+            className="input"
           />
           {errors.username && <p className="text-xs text-red-500 mt-1">{errors.username.message}</p>}
         </div>
@@ -58,7 +58,7 @@ export default function Register() {
           <input
             type="email"
             {...register("email", { required: "Email is required" })}
-            className="w-full border rounded px-3 py-2 text-sm"
+            className="input"
           />
           {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>}
         </div>
@@ -68,7 +68,7 @@ export default function Register() {
           <input
             type="text"
             {...register("bio")}
-            className="w-full border rounded px-3 py-2 text-sm"
+            className="input"
           />
           {errors.bio && <p className="text-xs text-red-500 mt-1">{errors.bio.message}</p>}
         </div>
@@ -84,7 +84,7 @@ export default function Register() {
                 message: "Min 8 chars, one upper, one lower, one number",
               },
             })}
-            className="w-full border rounded px-3 py-2 text-sm"
+            className="input"
           />
           {errors.password && <p className="text-xs text-red-500 mt-1">{errors.password.message}</p>}
         </div>
@@ -97,7 +97,7 @@ export default function Register() {
               required: "Please confirm your password",
               validate: (val) => val === password || "Passwords don't match",
             })}
-            className="w-full border rounded px-3 py-2 text-sm"
+            className="input"
           />
           {errors.confirmPassword && <p className="text-xs text-red-500 mt-1">{errors.confirmPassword.message}</p>}
         </div>
@@ -105,15 +105,15 @@ export default function Register() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full bg-blue-600 text-white py-2 rounded text-sm disabled:opacity-50"
+          className="btn-primary w-full"
         >
           {submitting ? "Creating account..." : "Sign up"}
         </button>
       </form>
 
       <p className="text-sm text-gray-500 mt-4">
-        Already have an account? <Link to="/login" className="text-blue-600">Log in</Link>
+        Already have an account? <Link to="/login" className="text-indigo-500 hover:underline">Log in</Link>
       </p>
-    </div>
+    </AuthCard>
   );
 }

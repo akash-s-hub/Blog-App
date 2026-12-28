@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/common/Navbar";
+import Footer from "./components/common/Footer";
 import ProtectedRoute from "./routes/ProtectedRoute";
 
 import Home from "./pages/Home";
@@ -15,25 +16,28 @@ import NotFound from "./pages/NotFound";
 
 export default function App() {
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/post/:slug" element={<PostDetail />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/profile/:userId" element={<UserProfile />} />
-        <Route path="/search" element={<SearchResults />} />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/post/:slug" element={<PostDetail />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/profile/:userId" element={<UserProfile />} />
+          <Route path="/search" element={<SearchResults />} />
 
-        {/* Protected routes */}
-        <Route element={<ProtectedRoute />}>
-          <Route path="/create-post" element={<CreatePost />} />
-          <Route path="/edit-post/:slug" element={<EditPost />} />
-          <Route path="/profile/edit" element={<EditProfile />} />
-        </Route>
+          {/* Protected routes */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/create-post" element={<CreatePost />} />
+            <Route path="/edit-post/:slug" element={<EditPost />} />
+            <Route path="/profile/edit" element={<EditProfile />} />
+          </Route>
 
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
   );
 }

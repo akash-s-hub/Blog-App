@@ -1,0 +1,1 @@
+export const cleanHtml = (html = "") => html.replace(/&nbsp;|\u00a0/g, " ");

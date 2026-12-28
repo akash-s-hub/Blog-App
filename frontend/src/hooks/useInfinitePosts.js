@@ -10,9 +10,11 @@ export default function useInfinitePosts(category = "") {
   const [loadingMore, setLoadingMore] = useState(false); // subsequent loads
 
   const isFirstLoad = useRef(true);
+  const busy = useRef(false);
 
   const loadPosts = useCallback(async () => {
-    if (loadingMore || !hasMore) return; // guard against double-fires (StrictMode, fast scroll)
+    if (busy.current || !hasMore) return; // guard against double-fires (StrictMode, fast scroll)
+    busy.current = true;
 
     isFirstLoad.current ? setLoading(true) : setLoadingMore(true);
 
@@ -27,6 +29,7 @@ export default function useInfinitePosts(category = "") {
       setLoading(false);
       setLoadingMore(false);
       isFirstLoad.current = false;
+      busy.current = false;
     }
   }, [cursor, hasMore, loadingMore, category]);
 

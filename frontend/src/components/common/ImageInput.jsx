@@ -34,22 +34,22 @@ export default function ImageInput({ label, onChange, existingUrl = null }) {
     <div>
       {label && <label className="block text-sm font-medium mb-1">{label}</label>}
       {preview ? (
-        <div className="relative w-32 h-32">
+        <div className="relative w-24 h-24">
           <img
             src={preview}
             alt="preview"
-            className="w-32 h-32 object-cover rounded border"
+            className="w-24 h-24 object-cover rounded-full border"
           />
           <button
             type="button"
             onClick={clear}
-            className="absolute -top-2 -right-2 bg-white border rounded-full p-1"
+            className="absolute -top-2 -right-2 card rounded-full p-1"
           >
             <X size={14} />
           </button>
         </div>
       ) : (
-        <label className="flex items-center justify-center w-32 h-32 border-2 border-dashed rounded cursor-pointer text-gray-400 hover:text-gray-600">
+        <label className="flex h-24 w-24 cursor-pointer items-center justify-center rounded-full border-2 border-dashed border-slate-300 text-slate-400 hover:border-indigo-500 hover:text-indigo-500 dark:border-slate-700">
           <ImagePlus size={24} />
           <input type="file" accept="image/*" onChange={handleFile} className="hidden" />
         </label>
