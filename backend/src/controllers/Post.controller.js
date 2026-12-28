@@ -2,8 +2,11 @@ const mongoose = require("mongoose");
 const asyncHandler = require("../middlewares/AsyncHandler.middleware");
 const Post = require("../models/Post.model");
 const Category = require("../models/Category.model");
+const Comment = require("../models/Comment.model");
+const Like = require("../models/Like.model");
+const User = require("../models/User.model");
 const { isAdmin } = require("../middlewares/Admin.middleware");
-const sanitizeHtml = require("../utils/sanitizeHtml");
+const sanitizeContent = require("../utils/sanitizeHtml");
 
 // Normalizes tags whether they arrive as:
 // - a comma-separated string:      "js,node,mongo"
@@ -25,6 +28,9 @@ const getAllPosts = asyncHandler(async (req, res) => {
   const cursor = req.query.cursor; // last post's _id from previous page, or undefined for page 1
 
   const filter = { status: "published" };
+  if (typeof req.query.category === "string" && mongoose.Types.ObjectId.isValid(req.query.category)) {
+    filter.category = req.query.category;
+  }
   if (cursor) {
     filter._id = { $lt: cursor }; // "give me posts created before this one"
   }
@@ -176,13 +182,13 @@ const updatePost = asyncHandler(async (req, res) => {
     post.tags = parsedTags;
   }
 
-  let postCategory;
   if (category) {
-    postCategory = await Category.findOne({ name: category });
+    const postCategory = await Category.findOne({ name: category });
     if (!postCategory) {
       res.status(400);
       throw new Error("invalid category");
     }
+    post.category = postCategory._id;
   }
 
   await post.save();
@@ -215,7 +221,11 @@ const deletePost = asyncHandler(async (req, res) => {
     throw new Error("post doesnt belong to the user");
   }
 
-  await post.deleteOne();
+  await Promise.all([
+    Comment.deleteMany({ post: post._id }),
+    Like.deleteMany({ post: post._id }),
+    post.deleteOne(),
+  ]);
 
   return res.status(200).json({
     success: true,
@@ -231,11 +241,23 @@ const getAllPostsByUser = asyncHandler(async (req, res) => {
     throw new Error("invalid user id");
   }
 
-  const posts = await Post.find({ author: userId });
+  const [author, posts] = await Promise.all([
+    User.findById(userId).select("username avatarUrl bio createdAt"), // public fields only
+    Post.find({ author: userId, status: "published" })
+      .sort({ _id: -1 })
+      .populate("author", "username avatarUrl")
+      .populate("category", "name slug"),
+  ]);
+
+  if (!author) {
+    res.status(404);
+    throw new Error("user not found");
+  }
 
   return res.status(200).json({
     success: true,
     message: "posts from the given user fetched successfully",
+    author,
     posts,
   });
 });

@@ -15,8 +15,9 @@ const getComments = asyncHandler(async (req, res) => {
   const [post, comments] = await Promise.all([
     Post.findById(postId),
     Comment.find({ post: postId })
-      .populate("author", "username avatar") // adjust fields to your User schema
-      .populate("post", "title")        // adjust fields to your Post schema
+      .populate("author", "username avatarUrl") // adjust fields to your User schema
+      .sort({ createdAt: -1 })          // newest first
+      .populate("post", "title")
   ]);
 
   if (!post) {
@@ -72,7 +73,7 @@ const addComment = asyncHandler(async (req, res) => {
   await Post.findByIdAndUpdate(postId, { $inc: { commentsCount: 1 } })
 
   const populatedComment = await comment.populate([
-    { path: "author", select: "username avatar" },
+    { path: "author", select: "username avatarUrl" },
     { path: "post", select: "title" }
   ]);
 
@@ -124,7 +125,7 @@ const deleteComment = asyncHandler(async (req, res) => {
     })
   }
 
-  return res.status(403);
+  res.status(403);
   throw new Error("forbidden");
 })
 

@@ -25,11 +25,13 @@ const generalLimiter = rateLimit({
 
 app.set("trust proxy", 1); // add this near the top, before your rate limiters
 app.use(helmet());
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    process.env.FRONTEND_URL
-  ],
+  origin: allowedOrigins,
   credentials: true, // required since you're using httpOnly cookies
 }));
 
@@ -38,7 +40,7 @@ app.use(generalLimiter);
 app.use((req, res, next) => {
   if (["POST", "PUT", "DELETE", "PATCH"].includes(req.method)) {
     const origin = req.get("origin");
-    if (origin !== process.env.FRONTEND_URL) {
+    if (!allowedOrigins.includes(origin)) {
       return res.status(403).json({ error: "Forbidden" });
     }
   }

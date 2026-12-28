@@ -65,13 +65,6 @@ const registerUser = asyncHandler(async (req, res) => {
 
 const loginUser = asyncHandler(async (req, res) => {
   const { identifier, password } = req.body;
-  const incomingRefreshToken = req.cookies.refreshToken;
-
-  if (incomingRefreshToken) {
-    res.status(409)
-    throw new Error("you're logged in already");
-  }
-
   if (!identifier || !password || typeof identifier !== "string" || typeof password !== "string") {
     res.status(400);
     throw new Error("Please provide values in all fields");
@@ -177,7 +170,7 @@ const updatePassword = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id).select("+password");
 
   if (!(await user.comparePassword(password))) {
-    res.status(401);
+    res.status(400); // not 401: that makes the frontend try a token refresh
     throw new Error("Current password is incorrect");
   }
 

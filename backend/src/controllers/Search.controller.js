@@ -10,12 +10,13 @@ const search = asyncHandler(async (req, res) => {
   }
 
   const posts = await Post.find(
-    { $text: { $search: q } },
+    { $text: { $search: q }, status: "published" },
     { score: { $meta: "textScore" } } // grab relevance score
   )
     .sort({ score: { $meta: "textScore" } }) // most relevant first
-    .select("title slug content author category createdAt")
-    .populate("author", "username avatar")
+    .select("title slug content author category createdAt likesCount commentsCount")
+    .populate("author", "username avatarUrl")
+    .populate("category", "name slug")
     .limit(20);
 
   return res.status(200).json({

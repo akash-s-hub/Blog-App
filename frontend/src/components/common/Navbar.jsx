@@ -6,6 +6,12 @@ export default function Navbar() {
   const { user, isAuthenticated, loading, logout } = useAuth();
   const navigate = useNavigate();
 
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const q = new FormData(e.currentTarget).get("q").trim();
+    if (q) navigate(`/search?q=${encodeURIComponent(q)}`);
+  };
+
   const handleLogout = async () => {
     try {
       await logout();
@@ -19,6 +25,10 @@ export default function Navbar() {
   return (
     <nav className="flex items-center justify-between px-6 py-3 border-b bg-white">
       <Link to="/" className="font-bold text-lg">BlogApp</Link>
+
+      <form onSubmit={handleSearch} className="flex-1 max-w-xs mx-4">
+        <input name="q" placeholder="Search posts..." className="w-full border rounded px-3 py-1 text-sm" />
+      </form>
 
       <div className="flex items-center gap-4">
         {loading ? (

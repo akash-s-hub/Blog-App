@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import toast from "react-hot-toast";
 import { getPosts } from "../api/posts.api";
 
-export default function useInfinitePosts() {
+export default function useInfinitePosts(category = "") {
   const [posts, setPosts] = useState([]);
   const [cursor, setCursor] = useState(null);
   const [hasMore, setHasMore] = useState(true);
@@ -17,7 +17,7 @@ export default function useInfinitePosts() {
     isFirstLoad.current ? setLoading(true) : setLoadingMore(true);
 
     try {
-      const res = await getPosts({ limit: 10, cursor: cursor || undefined });
+      const res = await getPosts({ limit: 10, cursor: cursor || undefined, category: category || undefined });
       setPosts((prev) => [...prev, ...res.posts]);
       setCursor(res.nextCursor);
       setHasMore(res.hasMore);
@@ -28,7 +28,7 @@ export default function useInfinitePosts() {
       setLoadingMore(false);
       isFirstLoad.current = false;
     }
-  }, [cursor, hasMore, loadingMore]);
+  }, [cursor, hasMore, loadingMore, category]);
 
   useEffect(() => {
     loadPosts();

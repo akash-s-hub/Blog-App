@@ -28,7 +28,7 @@ export default function App() {
         {/* Protected routes */}
         <Route element={<ProtectedRoute />}>
           <Route path="/create-post" element={<CreatePost />} />
-          <Route path="/edit-post/:id" element={<EditPost />} />
+          <Route path="/edit-post/:slug" element={<EditPost />} />
           <Route path="/profile/edit" element={<EditProfile />} />
         </Route>
 

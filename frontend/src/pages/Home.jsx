@@ -1,10 +1,25 @@
 import { useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
+import CategoryFilter from "../components/post/CategoryFilter";
 import useInfinitePosts from "../hooks/useInfinitePosts";
 import PostCard from "../components/post/PostCard";
 import Loader from "../components/common/Loader";
 
 export default function Home() {
-  const { posts, loading, loadingMore, hasMore, loadMore } = useInfinitePosts();
+  const [params, setParams] = useSearchParams();
+  const category = params.get("category") || "";
+
+  return (
+    <div className="max-w-3xl mx-auto p-6 grid gap-4">
+      <CategoryFilter selected={category} onSelect={(id) => setParams(id ? { category: id } : {})} />
+      {/* key remounts the list so pagination restarts for each category */}
+      <Feed key={category} category={category} />
+    </div>
+  );
+}
+
+function Feed({ category }) {
+  const { posts, loading, loadingMore, hasMore, loadMore } = useInfinitePosts(category);
   const sentinelRef = useRef(null);
 
   useEffect(() => {
@@ -32,7 +47,7 @@ export default function Home() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto p-6 grid gap-4">
+    <div className="grid gap-4">
       {posts.map((post) => (
         <PostCard key={post._id} post={post} />
       ))}
