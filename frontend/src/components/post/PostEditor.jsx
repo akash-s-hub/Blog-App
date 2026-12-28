@@ -55,12 +55,12 @@ export default function PostEditor({ initial = {}, submitLabel, onSubmit }) {
         onChange={(e) => setTitle(e.target.value)}
         maxLength={120}
         placeholder="Title"
-        className="w-full border rounded px-3 py-2"
+        className="input"
       />
       <select
         value={category}
         onChange={(e) => setCategory(e.target.value)}
-        className="w-full border rounded px-3 py-2"
+        className="input"
       >
         <option value="">Select category</option>
         {categories.map((c) => (
@@ -71,13 +71,13 @@ export default function PostEditor({ initial = {}, submitLabel, onSubmit }) {
         value={tags}
         onChange={(e) => setTags(e.target.value)}
         placeholder="Tags, comma separated (max 5)"
-        className="w-full border rounded px-3 py-2"
+        className="input"
       />
       <ReactQuill theme="snow" value={content} onChange={setContent} modules={{ toolbar }} />
       <button
         type="submit"
         disabled={saving}
-        className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50"
+        className="btn-primary"
       >
         {saving ? "Saving..." : submitLabel}
       </button>

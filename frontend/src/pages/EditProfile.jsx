@@ -49,26 +49,24 @@ export default function EditProfile() {
     }
   };
 
-  const input = "w-full border rounded px-3 py-2";
-
   return (
     <div className="max-w-md mx-auto p-6 space-y-8">
-      <form onSubmit={saveProfile} className="space-y-4">
+      <form onSubmit={saveProfile} className="space-y-4 card p-6">
         <h1 className="text-2xl font-bold">Edit profile</h1>
         <ImageInput label="Avatar" onChange={setAvatar} existingUrl={user.avatarUrl || null} />
-        <input className={input} value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Username" required />
-        <input className={input} type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
-        <textarea className={input} value={bio} onChange={(e) => setBio(e.target.value)} maxLength={200} placeholder="Bio" />
-        <button disabled={saving} className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50">
+        <input className="input" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Username" required />
+        <input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
+        <textarea className="input" value={bio} onChange={(e) => setBio(e.target.value)} maxLength={200} placeholder="Bio" />
+        <button disabled={saving} className="btn-primary">
           {saving ? "Saving..." : "Save profile"}
         </button>
       </form>
 
-      <form onSubmit={savePassword} className="space-y-4">
+      <form onSubmit={savePassword} className="space-y-4 card p-6">
         <h2 className="text-lg font-semibold">Change password</h2>
-        <input className={input} type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Current password" required />
-        <input className={input} type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="New password" required />
-        <button className="border px-4 py-2 rounded">Change password</button>
+        <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Current password" required />
+        <input className="input" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="New password" required />
+        <button className="btn-ghost">Change password</button>
       </form>
     </div>
   );

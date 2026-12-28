@@ -21,23 +21,26 @@ export default function UserProfile() {
   if (!author) return <p className="text-center mt-10">User not found.</p>;
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <div className="flex items-center gap-4 mb-6">
-        {author.avatarUrl && (
-          <img src={author.avatarUrl} alt="" className="w-16 h-16 rounded-full object-cover" />
+    <div className="mx-auto max-w-3xl px-4 py-8">
+      <div className="card mb-6 flex flex-col items-center gap-4 p-6 text-center sm:flex-row sm:text-left">
+        {author.avatarUrl ? (
+          <img src={author.avatarUrl} alt="" className="h-20 w-20 rounded-full object-cover" />
+        ) : (
+          <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-2xl font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+            {author.username[0].toUpperCase()}
+          </span>
         )}
-        <div>
-          <h1 className="text-2xl font-bold">{author.username}</h1>
-          <p className="text-sm text-gray-600">{author.bio}</p>
-          {user?._id === userId && (
-            <Link to="/profile/edit" className="text-sm text-blue-600">Edit profile</Link>
-          )}
+        <div className="min-w-0 flex-1">
+          <h1 className="text-2xl font-bold tracking-tight break-words">{author.username}</h1>
+          {author.bio && <p className="text-sm break-words text-slate-600 dark:text-slate-400">{author.bio}</p>}
+          <p className="mt-1 font-mono text-xs text-slate-500">{posts.length} {posts.length === 1 ? "post" : "posts"}</p>
         </div>
+        {user?._id === userId && <Link to="/profile/edit" className="btn-ghost">Edit profile</Link>}
       </div>
 
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         {posts.length === 0 ? (
-          <p className="text-gray-500">No posts yet.</p>
+          <p className="card p-8 text-center text-slate-500">No posts yet.</p>
         ) : (
           posts.map((p) => <PostCard key={p._id} post={p} />)
         )}

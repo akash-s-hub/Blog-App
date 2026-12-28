@@ -54,3 +54,44 @@
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50;
 }
+
+.ql-toolbar.ql-snow {
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.ql-container.ql-snow {
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.ql-editor {
+  min-height: 16rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+
+.dark .ql-toolbar.ql-snow,
+.dark .ql-container.ql-snow {
+  border-color: var(--color-slate-700);
+}
+
+.dark .ql-container {
+  background: var(--color-slate-900);
+}
+
+.dark .ql-snow .ql-stroke {
+  stroke: var(--color-slate-300);
+}
+
+.dark .ql-snow .ql-fill {
+  fill: var(--color-slate-300);
+}
+
+.dark .ql-snow .ql-picker {
+  color: var(--color-slate-300);
+}
+
+.dark .ql-snow .ql-picker-options,
+.dark .ql-snow .ql-tooltip {
+  background: var(--color-slate-800);
+  color: var(--color-slate-200);
+}

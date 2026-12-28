@@ -22,10 +22,12 @@ export default function SearchResults() {
   if (result.q !== q) return <Loader />;
 
   return (
-    <div className="max-w-3xl mx-auto p-6 grid gap-4">
-      <h1 className="text-xl font-bold">Results for "{q}"</h1>
-      {result.failed && <p className="text-red-600">Search failed. Try again.</p>}
-      {!result.failed && result.posts.length === 0 && <p className="text-gray-500">No matches.</p>}
+    <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 px-4 py-8">
+      <h1 className="text-2xl font-bold tracking-tight break-words">Results for "{q}"</h1>
+      {result.failed && <p className="text-red-500">Search failed. Try again.</p>}
+      {!result.failed && result.posts.length === 0 && (
+        <p className="card p-8 text-center text-slate-500">No matches. Try a different word.</p>
+      )}
       {result.posts.map((p) => <PostCard key={p._id} post={p} />)}
     </div>
   );

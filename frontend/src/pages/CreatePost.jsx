@@ -14,7 +14,7 @@ export default function CreatePost() {
 
   return (
     <div className="max-w-3xl mx-auto p-6">
-      <h1 className="text-2xl font-bold mb-4">Write a post</h1>
+      <h1 className="text-2xl font-bold mb-4 tracking-tight">Write a post</h1>
       <PostEditor submitLabel="Publish" onSubmit={handleCreate} />
     </div>
   );
