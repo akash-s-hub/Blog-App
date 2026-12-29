@@ -10,7 +10,10 @@ createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <AuthProvider>
       <App />
-      <Toaster position="top-center" />
+      <Toaster
+        position="top-center"
+        toastOptions={{ className: "!bg-white !text-slate-900 dark:!bg-slate-800 dark:!text-slate-100" }}
+      />
     </AuthProvider>
   </BrowserRouter>
 );
